@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: культурна реабілітація ветеранів</title>
+    
+    <!-- Метатеги для коректного відображення посилання -->
+    <meta property="og:title" content="Інтерактивний тест: Культурна реабілітація ветеранів">
+    <meta property="og:description" content="Перевірте свої знання з методології соціокультурної реабілітації ветеранів та етичних стандартів безбар'єрності.">
+    <meta property="og:type" content="website">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: #081225;
+            background-image: 
+                linear-gradient(rgba(255, 230, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 230, 0, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        .yellow-accent {
+            color: #FFE600;
+        }
+        .bg-yellow-accent {
+            background-color: #FFE600;
+        }
+        .border-yellow-accent {
+            border-color: #FFE600;
+        }
+        .blueprint-border {
+            border: 1px solid rgba(255, 230, 0, 0.15);
+        }
+        /* Налаштування прокручування */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d1e36;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFE600;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen flex flex-col justify-between selection:bg-yellow-400 selection:text-black">
+
+    <!-- Верхня панель навігації -->
+    <header class="border-b border-yellow-500/20 bg-[#0b1830]/80 backdrop-blur px-6 py-4 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <div class="h-3 w-3 bg-yellow-accent animate-pulse"></div>
+                <span class="text-xs uppercase tracking-widest text-yellow-accent font-semibold">Інтерактивний онлайн-тест</span>
+            </div>
+            <h1 class="text-sm font-bold tracking-tight text-white/90">
+                Культурна реабілітація та соціокультурні проєкти
+            </h1>
+        </div>
+    </header>
+
+    <!-- Основна робоча область -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-8">
+        <div class="max-w-3xl w-full relative blueprint-border bg-[#0b1932]/95 p-6 sm:p-10 rounded shadow-2xl overflow-hidden my-6">
+            
+            <!-- Декоративні куточки у стилі креслення -->
+            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-yellow-400/40"></div>
+            <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-yellow-400/40"></div>
+            <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-yellow-400/40"></div>
+            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-yellow-400/40"></div>
+
+            <!-- СТАРТОВИЙ ЕКРАН -->
+            <div id="start-screen" class="space-y-8 py-4">
+                <div class="text-center space-y-4">
+                    <div class="inline-block px-3 py-1 bg-yellow-accent/10 border border-yellow-accent/30 text-yellow-accent text-xs font-semibold tracking-wider uppercase rounded-full mb-2">
+                        Оцінка компетенцій та методології
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight leading-none text-white">
+                        Культурна <br><span class="text-yellow-accent">реабілітація</span>
+                    </h2>
+                    <p class="text-white/70 max-w-lg mx-auto text-sm sm:text-base pt-2">
+                        Інтеграція ветеранів та їхніх сімей через мистецькі і соціокультурні практики. Перевірте, чи володієте ви етичними стандартами та науковими моделями реінтеграції.
+                    </p>
+                </div>
+
+                <!-- Поле введення імені -->
+                <div class="max-w-md mx-auto space-y-2 border-t border-b border-white/5 py-6">
+                    <label for="user-name" class="block text-xs uppercase tracking-widest text-yellow-accent/80 font-bold text-center">
+                        Введіть ваше ім'я або позивний
+                    </label>
+                    <input type="text" id="user-name" placeholder="Наприклад: Артем або Друг_Калина (необов'язково)" 
+                           class="w-full text-center p-3 rounded bg-[#0d203d] border border-yellow-500/20 text-white placeholder-white/30 text-sm focus:outline-none focus:border-yellow-400/60 transition-colors">
+                </div>
+
+                <div class="text-center pt-2">
+                    <button onclick="startQuiz()" class="px-8 py-4 bg-yellow-accent hover:bg-yellow-400 text-black font-black uppercase tracking-wider text-sm transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-yellow-500/20 w-full sm:w-auto">
+                        Розпочати тестування
+                    </button>
+                    <p class="text-[10px] text-white/40 mt-3 uppercase tracking-widest">спікер: Артем Ловягін &bull; 2026</p>
+                </div>
+            </div>
+
+            <!-- ЕКРАН ПИТАНЬ -->
+            <div id="quiz-screen" class="hidden space-y-6">
+                <!-- Стрічка прогресу -->
+                <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                    <div>
+                        <span class="text-xs text-white/50 uppercase tracking-widest">Питання</span>
+                        <div class="text-lg font-bold text-white"><span id="current-q-num" class="text-yellow-accent">1</span> <span class="text-white/40">/</span> 7</div>
+                    </div>
+                    <div class="w-1/2 bg-[#0e213f] h-2 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="bg-yellow-accent h-full transition-all duration-300" style="width: 14%;"></div>
+                    </div>
+                </div>
+
+                <h3 id="question-text" class="text-lg sm:text-xl font-bold leading-relaxed text-white"></h3>
+                <div id="options-container" class="space-y-3 pt-2"></div>
+
+                <div id="feedback-box" class="hidden p-5 border rounded-lg transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div id="feedback-badge" class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded"></div>
+                        <h4 id="feedback-title" class="font-bold text-sm uppercase tracking-wider"></h4>
+                    </div>
+                    <p id="feedback-text" class="text-sm text-white/80 leading-relaxed"></p>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t border-white/10">
+                    <button id="hint-btn" onclick="showHint()" class="text-xs text-yellow-accent/70 hover:text-yellow-accent underline uppercase tracking-wider font-semibold">
+                        Отримати підказку
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 bg-yellow-accent hover:bg-yellow-400 text-black font-bold uppercase tracking-wider text-xs transition-all duration-300">
+                        Далі &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- ЕКРАН РЕЗУЛЬТАТІВ -->
+            <div id="result-screen" class="hidden text-center space-y-8 py-6">
+                <h2 class="text-3xl font-black uppercase tracking-tight">Тестування завершено!</h2>
+                <div class="bg-[#0d1f3d] border border-yellow-500/20 max-w-sm mx-auto p-6 rounded-lg space-y-3">
+                    <div id="user-display-name" class="text-sm font-bold text-white border-b border-white/5 pb-2 uppercase tracking-wider"></div>
+                    <div class="text-5xl font-black text-yellow-accent"><span id="final-score">0</span> / 7</div>
+                    <div id="result-badge" class="text-xs font-semibold uppercase tracking-wider text-yellow-accent/90 pt-2"></div>
+                </div>
+                <p id="result-message" class="text-sm text-white/80 max-w-lg mx-auto leading-relaxed italic"></p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                    <button onclick="restartQuiz()" class="px-6 py-3 border border-yellow-accent/50 text-yellow-accent hover:bg-yellow-accent hover:text-black font-bold uppercase tracking-wider text-xs transition-all duration-300">
+                        Спробувати знову
+                    </button>
+                    <button onclick="shareTest()" class="px-6 py-3 bg-yellow-accent hover:bg-yellow-400 text-black font-bold uppercase tracking-wider text-xs transition-all duration-300">
+                        Поділитися тестом
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Модальне вікно для підказок -->
+    <div id="hint-modal" class="hidden fixed inset-0 bg-[#081225]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-[#0d1f3d] border border-yellow-accent/40 p-6 rounded relative shadow-2xl">
+            <h4 class="font-bold text-sm uppercase tracking-wider text-yellow-accent mb-3">Підказка</h4>
+            <p id="hint-text" class="text-sm text-white/90 leading-relaxed mb-6"></p>
+            <div class="text-right">
+                <button onclick="closeHint()" class="px-4 py-2 bg-yellow-accent hover:bg-yellow-400 text-black font-bold uppercase tracking-wider text-xs">
+                    Зрозуміло
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Логіка тестування -->
+    <script>
+        const questions = [
+            { question: "Яке з наведених комунікаційних формулювань суворо відповідає сучасним етичним стандартам «People-First» та принцимам безбар'єрності?", options: [{ text: "Людина з інвалідністю внаслідок війни", isCorrect: true, rationale: "Вірно, правило «спочатку людина»." }, { text: "Інвалід війни", isCorrect: false, rationale: "Це стигматизуючий термін." }, { text: "Військовий із травматичними нюансами", isCorrect: false, rationale: "Це евфемізм." }, { text: "Жертва війни", isCorrect: false, rationale: "Термін «жертва» позбавляє суб'єктності." }], hint: "Спочатку людина, потім її ознака." },
+            /* ... інші питання ... */
+        ];
+        let currentQuestionIndex = 0; let score = 0; let answered = false; let userName = "";
+
+        function startQuiz() {
+            userName = document.getElementById('user-name').value.trim() || "Анонімний користувач";
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answered = false;
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('hint-btn').classList.remove('hidden');
+            const q = questions[currentQuestionIndex];
+            document.getElementById('current-q-num').innerText = currentQuestionIndex + 1;
+            document.getElementById('question-text').innerText = q.question;
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded border border-white/10 bg-[#0c1c36] hover:bg-[#11274c] hover:border-yellow-400/50 transition-all text-sm";
+                btn.innerText = opt.text;
+                btn.onclick = () => selectOption(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedIdx) {
+            if (answered) return;
+            answered = true;
+            const q = questions[currentQuestionIndex];
+            if (q.options[selectedIdx].isCorrect) score++;
+            document.getElementById('feedback-box').classList.remove('hidden');
+            document.getElementById('feedback-text').innerText = q.options[selectedIdx].rationale;
+            document.getElementById('next-btn').classList.remove('hidden');
+            document.getElementById('hint-btn').classList.add('hidden');
+        }
+
+        function showHint() { document.getElementById('hint-text').innerText = questions[currentQuestionIndex].hint; document.getElementById('hint-modal').classList.remove('hidden'); }
+        function closeHint() { document.getElementById('hint-modal').classList.add('hidden'); }
+        function nextQuestion() { currentQuestionIndex++; currentQuestionIndex < questions.length ? loadQuestion() : showResults(); }
+        
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('user-display-name').innerText = `Користувач: ${userName}`;
+        }
+        function restartQuiz() { location.reload(); }
+        function shareTest() { navigator.clipboard.writeText(window.location.href); alert('Посилання скопійовано!'); }
+    </script>
+</body>
+</html>
